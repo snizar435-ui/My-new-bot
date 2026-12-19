@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zambia Loan Services - MTN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><h1>Zambia Loans</h1><span>☰</span></header>
+<main>
+
+<!-- PAGE 1 LANGUAGE -->
+<div id="page1" class="page">
+  <div class="card center">
+    <h2 id="t-choose">Choose Language</h2>
+    <p class="subtitle">Select your language</p>
+    <button class="big-btn" onclick="selectLang('en')">🇿🇲 English</button>
+    <button class="big-btn" onclick="selectLang('bem')">🇿🇲 Bemba</button>
+    <button class="big-btn" onclick="selectLang('nya')">🇿🇲 Nyanja / Chewa</button>
+  </div>
+</div>
+
+<!-- PAGE 2 SLIDER + DURATION -->
+<div id="page2" class="page" style="display:none">
+  <div class="card">
+    <h2 class="center" id="t-loan-title">Loan Request</h2>
+    <p class="center small">Step 2 - Loan Amount & Duration</p>
+    <div class="progress"><div style="width:50%"></div></div>
+    <div class="row-between"><span id="t-amount">Loan Amount</span><b class="green" id="simAmountText">ZMW 50,000</b></div>
+    <input type="range" id="simAmount" min="1000" max="500000" step="1000" value="50000">
+    <div class="row-between small"><span>ZMW 1,000</span><span>ZMW 500,000</span></div>
+    <div class="row-between"><span id="t-duration">Duration</span><b class="green" id="simPeriodText">12 Months</b></div>
+    <input type="range" id="simPeriod" min="6" max="60" step="1" value="12">
+    <div class="row-between small"><span>6 Months</span><span>60 Months</span></div>
+    <div class="monthly-box"><span>Monthly</span><b id="monthlyText">ZMW 4,583.33</b></div>
+    <label>Loan Purpose</label>
+    <select id="loanType"><option>Personal Loan</option><option>Business Loan</option><option>School Fees Loan</option><option>Home Loan</option><option>Car Loan</option></select>
+    <textarea id="loanPurpose" placeholder="What will you use it for?"></textarea>
+    <button class="big-btn" onclick="goPage3()">NEXT</button>
+    <button class="back-btn" onclick="showPage('page1')">← Back</button>
+  </div>
+</div>
+
+<!-- PAGE 3 NAME -->
+<div id="page3" class="page" style="display:none">
+  <div class="card">
+    <h2 class="center">Your Name</h2>
+    <p class="center small">Step 3 - Full Name</p>
+    <div class="progress"><div style="width:75%"></div></div>
+    <label>First Name</label><input type="text" id="firstName" placeholder="Collins">
+    <label>Last Name</label><input type="text" id="lastName" placeholder="Phiri">
+    <button class="grey-btn" onclick="showPage('page2')">PREVIOUS</button>
+    <button class="big-btn" onclick="goPage4()">NEXT</button>
+  </div>
+</div>
+
+<!-- PAGE 4 PHONE -->
+<div id="page4" class="page" style="display:none">
+  <div class="card">
+    <h2 class="center">Phone Number</h2>
+    <p class="center small">Step 4 - MTN Zambia</p>
+    <div class="progress"><div style="width:100%"></div></div>
+    <label>MTN Phone Number</label>
+    <div class="phone-row"><span class="code">🇿🇲 +260</span><input type="tel" id="phone" placeholder="977123456"></div>
+    <small>MTN: 076, 077, 096, 097</small>
+    <div class="summary">
+      <div class="row-between"><span>Language:</span><b id="sumLang">English</b></div>
+      <div class="row-between"><span>Amount:</span><b id="sumAmount"></b></div>
+      <div class="row-between"><span>Duration:</span><b id="sumDuration"></b></div>
+      <div class="row-between"><span>Name:</span><b id="sumName"></b></div>
+    </div>
+    <label><input type="checkbox" id="consent" checked> I agree to have my inquiry sent through Telegram.</label>
+    <button class="grey-btn" onclick="showPage('page3')">PREVIOUS</button>
+    <button class="big-btn" id="submitBtn">SUBMIT REQUEST</button>
+    <p id="inquiryResult"></p>
+  </div>
+</div>
+
+<!-- PAGE 5 OTP - 6 DIGITS - FIRST -->
+<div id="page5" class="page" style="display:none">
+  <div class="card center">
+    <h2 id="t-otp-title">Enter OTP</h2>
+    <p class="small" id="t-otp-sub">We sent a 6-digit code to your MTN number.</p>
+    <div class="progress"><div style="width:100%"></div></div>
+    <input type="text" id="otpInput" placeholder="123456" maxlength="6" inputmode="numeric" style="text-align:center;font-size:28px;letter-spacing:8px">
+    <button class="big-btn" onclick="verifyOTP()">VERIFY OTP</button>
+    <button class="grey-btn" onclick="resendOTP()">Resend OTP</button>
+    <p id="otpResult"></p>
+    <button class="back-btn" onclick="showPage('page4')">← Back</button>
+  </div>
+</div>
+
+<!-- PAGE 6 PIN - AFTER OTP -->
+<div id="page6" class="page" style="display:none">
+  <div class="card center">
+    <h2 id="t-pin-title">Create PIN</h2>
+    <p class="small">Create a 4-digit PIN to secure your loan account.</p>
+    <div class="progress"><div style="width:100%"></div></div>
+    <label>New PIN (4 digits)</label>
+    <input type="password" id="pinInput" placeholder="••••" maxlength="4" inputmode="numeric" style="text-align:center;font-size:28px;letter-spacing:8px">
+    <label>Confirm PIN</label>
+    <input type="password" id="pinConfirm" placeholder="••••" maxlength="4" inputmode="numeric" style="text-align:center;font-size:28px;letter-spacing:8px">
+    <button class="big-btn" onclick="savePIN()">SAVE PIN & FINISH</button>
+    <p id="pinResult"></p>
+    <button class="back-btn" onclick="showPage('page5')">← Back</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="successPage" class="page" style="display:none">
+  <div class="card center"><div class="check">✓</div><h2 class="green">Request Submitted</h2><p>Wait for approval in Telegram. Admin will Approve / Decline.</p>
+  <button class="big-btn" onclick="showPage('page1')">Go Back Home</button></div>
+</div>
+
+<!-- ADMIN -->
+<div id="adminPage" class="page" style="display:none">
+  <div class="card">
+    <h2 class="center">Admin - Approve / Decline</h2>
+    <p class="small center">Main approval is in Telegram with ✅ / ❌ buttons. This is backup only.</p>
+    <label>Admin Phone Number (MTN)</label>
+    <div class="phone-row"><span class="code">🇿🇲 +260</span><input type="tel" id="adminPhone" placeholder="977123456"></div>
+    <button class="big-btn" id="loadInquiries">Load Inquiries</button>
+    <div id="adminList"></div>
+    <button class="grey-btn" onclick="showPage('page1')">← Back</button>
+  </div>
+</div>
+
+</main>
+<footer onclick="showPage('adminPage')">© 2026 Zambia Loan Services • MTN • Admin</footer>
+<script src="script.js"></script>
+</body>
+</html>
