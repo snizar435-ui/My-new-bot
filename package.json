@@ -1,0 +1,10 @@
+{
+  "name": "zambia-mtn-loan-website",
+  "version": "1.0.0",
+  "description": "Zambia MTN loan inquiry website",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": { "express": "^4.21.2" }
+}
